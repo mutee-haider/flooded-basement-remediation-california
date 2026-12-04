@@ -21,3 +21,4 @@ jobs:
         with:
           name: california-seo-source-qa
           path: .seo-qa-results/
+          include-hidden-files: true

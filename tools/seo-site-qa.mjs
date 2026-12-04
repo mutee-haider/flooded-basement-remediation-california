@@ -64,7 +64,7 @@ for(const file of pages){
   const distinct=new Set(localParagraphs);
   if(distinct.size<localParagraphs.length)warnings.push("repeated-paragraph-within-page");
   const lead=strip((main.match(/<p\b[^>]*class=["'][^"']*\blead\b[^"']*["'][^>]*>([\s\S]*?)<\/p>/i)||[])[1]||"");
-  if(lead&&localParagraphs.includes(lead))warnings.push("duplicated-intro");
+  if(lead&&localParagraphs.filter(p=>p===lead).length>1)warnings.push("duplicated-intro");
   for(const p of distinct){if(p.length<115)continue;const key=p.replace(/\s+/g," ").trim();if(!duplicatedParagraphs.has(key))duplicatedParagraphs.set(key,[]);duplicatedParagraphs.get(key).push(route);}
   if((type==="cities"||type==="neighborhoods"||type==="counties")&&words<1000)warnings.push("short-local-page-review");
   if((type==="cities"||type==="neighborhoods")&&words>0&&/the remediation work is the same across california/i.test(main))warnings.push("generic-local-language");
@@ -88,4 +88,8 @@ fs.writeFileSync(path.join(OUT,"pages.csv"),csv+"\n");
 const markdown=["# California site source QA","", "This automated check reads static source files. It does not check deployed HTTP responses, live indexing, real business coverage, or text accuracy.","","- Pages checked: "+pages.length,"- Sitemap URLs: "+urls.length,"- Duplicate sitemap entries: "+sitemapDuplicates,"- Sitemap targets missing HTML files: "+sitemapOrphans.length,"- Critical issue instances: "+count,"","## Critical issue counts",...Object.entries(issueTotals).map(([k,v])=>"- "+k+": "+v),"","## Editorial review signals",...Object.entries(warningsTotals).map(([k,v])=>"- "+k+": "+v),"","## Repeated paragraphs across pages",...repeats.slice(0,20).map(x=>"- "+x.pages+" pages: "+x.text),"","## First affected pages",...records.filter(r=>r.issues.length||r.warnings.length).slice(0,120).map(r=>"- "+r.route+" ["+[...r.issues,...r.warnings].join(", ")+"]")];
 fs.writeFileSync(path.join(OUT,"summary.md"),markdown.join("\n")+"\n");
 console.log(markdown.slice(0,markdown.indexOf("## First affected pages")).join("\n"));
+console.log("Potential unrendered templates: "+JSON.stringify(records.filter(r=>r.issues.includes("unrendered-template-code")).map(r=>r.file)));
+console.log("Missing JSON-LD examples: "+JSON.stringify(records.filter(r=>r.warnings.includes("no-json-ld")).map(r=>r.file)));
+console.log("Editorial grammar and punctuation examples: "+JSON.stringify(records.filter(r=>r.warnings.some(w=>["article-grammar-review","em-dash"].includes(w))).map(r=>({path:r.file,flags:r.warnings})).slice(0,40)));
+
 if(sitemapDuplicates||sitemapOrphans.length||count){console.error("Source QA found critical issues; see uploaded report artifact.");process.exitCode=1;}
