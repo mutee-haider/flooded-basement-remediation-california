@@ -1,0 +1,23 @@
+name: California SEO source QA
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Audit static source and create reports
+        run: node tools/seo-site-qa.mjs
+      - name: Upload full findings even if issues are detected
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: california-seo-source-qa
+          path: .seo-qa-results/
