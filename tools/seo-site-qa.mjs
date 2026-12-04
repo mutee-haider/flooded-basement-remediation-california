@@ -18,6 +18,16 @@ const pages=allFiles.filter(x=>x==="index.html"||x.endsWith("/index.html")).sort
 const sitemap=fs.readFileSync("sitemap.xml","utf8");
 const urls=Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g),x=>x[1]);
 const urlSet=new Set(urls);
+
+const coverage=JSON.parse(fs.readFileSync("assets/coverage-directory.json","utf8"));
+const slugify=x=>x.normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/&/g," and ").replace(/[’']/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const knownCities=new Set(pages.filter(p=>p.startsWith("cities/")&&p!=="cities/index.html"));
+const invalidCoverageUrls=coverage.filter(x=>x.url&&!knownCities.has(x.url.replace(/^\/+/,"")+"index.html")).map(x=>({name:x.name,url:x.url}));
+const missingPublishedCoverage=coverage.filter(x=>!x.url&&knownCities.has("cities/"+(x.name==="Tulare"?"tulare-city":slugify(x.name))+"/index.html")).map(x=>x.name);
+const approvedRoutes=new Set(coverage.map(x=>x.url).filter(Boolean).map(x=>x.replace(/^\/+/,"")+"index.html"));
+const unapprovedCityPaths=[...knownCities].filter(p=>!approvedRoutes.has(p));
+const coverageReport={approvedNames:coverage.length,approvedUniqueZips:new Set(coverage.flatMap(x=>x.zips)).size,linkedPublishedCount:coverage.filter(x=>x.url).length,unpublishedApprovedCount:coverage.filter(x=>!x.url).length,invalidCoverageUrls,missingPublishedCoverage,unapprovedCityPaths};
+
 const decode=(s)=>s.replace(/&amp;/g,"&").replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/&nbsp;/g," ").replace(/&lt;/g,"<").replace(/&gt;/g,">");
 const strip=(s)=>decode(s.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi," ").replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi," ").replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim());
 const records=[];
@@ -78,7 +88,7 @@ const sitemapDuplicates=urls.length-urlSet.size;
 const sitemapOrphans=urls.filter(u=>!files.has(u===DOMAIN+"/"?"index.html":u.slice(DOMAIN.length).replace(/^\/+/,"")+"index.html"));
 const repeats=[...duplicatedParagraphs.entries()].filter(([,v])=>v.length>=5).sort((a,b)=>b[1].length-a[1].length).slice(0,70).map(([text,routes])=>({pages:routes.length,text:text.slice(0,260),exampleRoutes:routes.slice(0,8)}));
 const count=Object.values(issueTotals).reduce((a,b)=>a+b,0);
-const summary={date:"2026-12-04",source:"GitHub checkout, static HTML only",pageCount:pages.length,sitemapUrlCount:urls.length,sitemapDuplicateCount:sitemapDuplicates,sitemapOrphans:sitemapOrphans.slice(0,100),criticalIssueInstances:count,issueTotals,warningsTotals,mostReusedParagraphs:repeats,records};
+const summary={date:"2026-12-04",source:"GitHub checkout, static HTML only",pageCount:pages.length,sitemapUrlCount:urls.length,sitemapDuplicateCount:sitemapDuplicates,sitemapOrphans:sitemapOrphans.slice(0,100),criticalIssueInstances:count,issueTotals,warningsTotals,mostReusedParagraphs:repeats,coverageDirectory:coverageReport,records};
 fs.mkdirSync(OUT,{recursive:true});
 fs.writeFileSync(path.join(OUT,"report.json"),JSON.stringify(summary,null,2));
 const csvEscape=x=>'"'+String(x).replace(/"/g,'""')+'"';
@@ -88,8 +98,9 @@ fs.writeFileSync(path.join(OUT,"pages.csv"),csv+"\n");
 const markdown=["# California site source QA","", "This automated check reads static source files. It does not check deployed HTTP responses, live indexing, real business coverage, or text accuracy.","","- Pages checked: "+pages.length,"- Sitemap URLs: "+urls.length,"- Duplicate sitemap entries: "+sitemapDuplicates,"- Sitemap targets missing HTML files: "+sitemapOrphans.length,"- Critical issue instances: "+count,"","## Critical issue counts",...Object.entries(issueTotals).map(([k,v])=>"- "+k+": "+v),"","## Editorial review signals",...Object.entries(warningsTotals).map(([k,v])=>"- "+k+": "+v),"","## Repeated paragraphs across pages",...repeats.slice(0,20).map(x=>"- "+x.pages+" pages: "+x.text),"","## First affected pages",...records.filter(r=>r.issues.length||r.warnings.length).slice(0,120).map(r=>"- "+r.route+" ["+[...r.issues,...r.warnings].join(", ")+"]")];
 fs.writeFileSync(path.join(OUT,"summary.md"),markdown.join("\n")+"\n");
 console.log(markdown.slice(0,markdown.indexOf("## First affected pages")).join("\n"));
+console.log("Coverage directory parity: "+JSON.stringify(coverageReport));
 console.log("Potential unrendered templates: "+JSON.stringify(records.filter(r=>r.issues.includes("unrendered-template-code")).map(r=>r.file)));
 console.log("Missing JSON-LD examples: "+JSON.stringify(records.filter(r=>r.warnings.includes("no-json-ld")).map(r=>r.file)));
 console.log("Editorial grammar and punctuation examples: "+JSON.stringify(records.filter(r=>r.warnings.some(w=>["article-grammar-review","em-dash"].includes(w))).map(r=>({path:r.file,flags:r.warnings})).slice(0,40)));
 
-if(sitemapDuplicates||sitemapOrphans.length||count){console.error("Source QA found critical issues; see uploaded report artifact.");process.exitCode=1;}
+if(sitemapDuplicates||sitemapOrphans.length||count||invalidCoverageUrls.length||missingPublishedCoverage.length){console.error("Source QA found critical issues; see uploaded report artifact.");process.exitCode=1;}

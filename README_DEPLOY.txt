@@ -25,3 +25,5 @@ SEO & BUSINESS VERIFICATION
 Code in GitHub is not proof of a successful live deployment, a crawl, Google indexing or any ranking.
 Before relying on area coverage claims, verify real dispatch reach, supplied ZIP associations, qualifications and business data. Do not present illustrative WebP images as actual MH Restoration jobs. The QA files under .github/ and tools/ identify source checks and unresolved editorial concerns.
 Current company phone shown on site: +1 (888) 853-1821.
+
+COVERAGE DIRECTORY UPDATE: On December 4, 2026 restored 227 missing links to already-published city pages in assets/coverage-directory.json. Total approved locality entries: 797; approved unique ZIPs: 1393; currently linked published approved city details: 415; 382 approved entries remain not published. One existing South Lake Tahoe page falls outside the approved directory and must be reviewed before any redirect or deletion.
