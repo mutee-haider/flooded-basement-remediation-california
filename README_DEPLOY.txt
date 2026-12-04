@@ -1,13 +1,27 @@
-MH RESTORATION | CALIFORNIA BATCH 1 REBUILD — 340 PUBLIC URLS
+MH RESTORATION | CALIFORNIA STATIC SITE DEPLOYMENT
+Updated December 4, 2026
 
-The contents of this ZIP are the static website root. Extract and upload ALL FILES AND FOLDERS to the ROOT of your existing GitHub repository. Cloudflare Pages build command: (blank); output directory: .
+Repository: https://github.com/mutee-haider/flooded-basement-remediation-california
+Production domain: https://floodedbasementremediationca.us/
+Production branch: main
 
-If using Cloudflare with a different repository folder structure, configure its output directory to the folder containing index.html. This ZIP contains no package.json and requires no build process.
+SOURCE STRUCTURE
+738 existing index.html pages recorded in sitemap.xml. Current counts: homepage 1; approved service pages 9 plus service directory; 417 city pages; 27 county pages; 253 neighborhood pages; guides 14; blogs 8 plus blog index; supporting directories and business pages. ZIP references are listed within location pages; no ZIP-only or service-by-location pages were added.
 
-Main navigation: Home / Services / Service Areas / Counties / Cities / Neighborhoods / Resources / Contact. City directory lists 188 published city/community guides, each showing its client-provided ZIP codes. The search widget can look up any of the entire 797 client locality names or 1,393 ZIP codes; unbuilt future locations have no live URL.
+DEPLOYING THE WEBSITE
+This is a static HTML website. Do not run npm install, Astro, Vite or a SPA build. There is no package.json and no compilation step.
+Cloudflare Pages: framework preset None; build command blank; build output directory "." (repository root); production branch main.
+Netlify: connect main; publish directory "." from netlify.toml; no build command. Pretty URLs use the existing /path/index.html directory structure. Do not add an SPA catch-all redirect, which can hide real 404s.
+After deploying, verify that "/" and nested /services/, /cities/ and /neighborhoods/ routes return the expected pages, not a 404, and that /sitemap.xml returns the XML sitemap.
 
-BEFORE MASS INDEXING: Verify operational reach, MH Restoration identity and legal qualifications, postal associations, neighborhood boundaries, authentic project imagery and reviews. A 340-URL site composed of repeatable local guide frameworks can trigger doorway/scaled-content concerns. Technical checks cannot certify the quality or originality of every local page. Full editorial findings and duplication flags are in the separate QA report.
+IF YOU SEE "PAGE NOT FOUND"
+1. Verify the platform is using this repository and its main branch.
+2. Verify the publish/output directory is "." rather than "dist" or "public".
+3. Ensure the deployed commit includes the root index.html and nested directories with index.html.
+4. Check the domain DNS/SSL and deployment logs, then test a known nested page.
+5. Do not change hundreds of canonicals or set up a catch-all redirect to mask a wrong publish directory.
 
-The illustrated equipment and basement scenes are generated, not real company jobsite photography. Unsplash and Pexels assets could not be downloaded into this environment; none are falsely labeled as stocked photos.
-
-Phone: (888) 853-1821. Domain: floodedbasementremediationca.us. The North Hollywood Plus Code is an orientation reference only, not a verified public storefront.
+SEO & BUSINESS VERIFICATION
+Code in GitHub is not proof of a successful live deployment, a crawl, Google indexing or any ranking.
+Before relying on area coverage claims, verify real dispatch reach, supplied ZIP associations, qualifications and business data. Do not present illustrative WebP images as actual MH Restoration jobs. The QA files under .github/ and tools/ identify source checks and unresolved editorial concerns.
+Current company phone shown on site: +1 (888) 853-1821.

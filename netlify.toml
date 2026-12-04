@@ -1,0 +1,3 @@
+# Static HTML repository root. No build command and no SPA fallback.
+[build]
+  publish = "."
