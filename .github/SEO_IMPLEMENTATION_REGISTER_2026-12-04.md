@@ -296,3 +296,20 @@ These sources support regional geography and general safety. They cannot establi
 | 3 | [/neighborhoods/santa-rosa-taylor-mountain-foothills/](https://floodedbasementremediationca.us/neighborhoods/santa-rosa-taylor-mountain-foothills/) | GitHub published | Batch 3 static QA passed | Pending |
 
 **Source comparison:** Page files listed above were derived from the exact GitHub commit diffs, not reconstructed from a keyword or city-name template. All 235 file paths were distinct.
+
+
+## Supplemental implementation pass on December 4, 2026
+
+**Baseline**: 738 page index files and 738 unique sitemap entries. Earlier priority release: 235 unique geographic pages. This release: 17 different pages, consisting of 9 approved services and 8 existing blogs. Another 486 pages did not receive an edit in either of those two programs.
+
+**Implementation**: Removed eight raw template expressions from blog content. Added practical research-backed decision guidance to eight blog articles and nine services. Added BlogPosting schema to the articles. Corrected unsafe claims about mold timing, contamination, electrical shutoff, living in a flooded house, unverified price ranges and insurance coverage. Corrected broken source links in the occupancy and mold articles, and updated only the 17 materially changed sitemap lastmod dates to 2026-12-04. No page was deleted, redirected, canonicalized to a different URL or set to noindex.
+
+**Per-page register**: `.github/FULL_SITE_IMPLEMENTATION_STATUS_2026-12-04.csv` lists all 738 pages. Source-code edits and editorial completion are separate statuses. Existing useful content and page addresses were preserved except targeted claim replacements.
+
+**Source QA scope**: 17 changed pages inspected for H1, main element, canonical consistency, sitemap presence, parseable JSON-LD, unrendered tokens and internal link targets. This does not establish successful Cloudflare deployment, production HTTP response codes, mobile browser rendering or Core Web Vitals. The live domain and sitemap were inaccessible to the public web retrieval tool on December 4. Search Console was not connected.
+
+**Remaining work**: Independent editorial review of 417 city, 253 neighborhood and 27 county pages, including 235 earlier priority edits; confirmation of business coverage and truthful business credentials; fresh full research of 14 guides and other hubs; query-to-page Search Console cannibalization analysis; live indexing/canonical/robots/redirect tests; responsive and accessibility testing; real-user CWV measurements; actual qualified company photos and real case evidence. No promise of AI Overview inclusion is made. Pages sharing a layout are not automatically spam, but city-name substitution without useful individual evidence is a meaningful risk. No blanket noindex or merging is authorized by this evidence.
+
+**Official references checked**: Google Spam Policies https://developers.google.com/search/docs/essentials/spam-policies ; Google's AI search guidance https://developers.google.com/search/docs/fundamentals/ai-optimization-guide ; EPA flooded home https://www.epa.gov/flooded-homes ; EPA mold https://www.epa.gov/mold/brief-guide-mold-moisture-and-your-home ; CDC flood safety https://www.cdc.gov/floods/safety/reentering-your-flooded-home-safety.html ; California CDPH https://www.cdph.ca.gov/Programs/EPO/Pages/flood_recovery.aspx ; California insurance https://www.insurance.ca.gov/01-consumers/105-type/95-guides/03-res/Res-Ins-Guide.cfm ; IICRC S500 https://iicrc.org/s500/ .
+
+**Google FAQ rich-result caveat**: Google retired FAQ rich-result display in 2026. Useful visible FAQs may remain, but FAQPage markup is not an AI answer citation shortcut.
