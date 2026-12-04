@@ -40,3 +40,8 @@ The attached master implementation prompt requires preserving useful content, ap
 6. Run mobile browser, schema semantics, accessibility and Core Web Vitals tests on production. The GitHub workflow only checks source markup and repo-local URLs.
 
 References: https://developers.google.com/search/docs/essentials/spam-policies ; https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap ; https://www.epa.gov/flooded-homes
+
+
+## Final source QA after automated duplicate-intro cleanup
+
+GitHub Actions [run 47330514025](https://github.com/mutee-haider/flooded-basement-remediation-california/actions/runs/47330514025) **passed** on the 738-page site after the 301-page exact-introduction cleanup. Verified: **738 source pages**, **738 unique sitemap entries**, **0 missing sitemap target pages**, **0 critical source-test errors**, and **0 flagged exact duplicated introductions**. Source warnings remaining at this checkpoint: **308 generic-local-language pages**, **25 within-page repeated-paragraph pages**, **146 short local pages**, and **one blog directory lacking optional schema** plus one generated article-grammar defect. This latest commit addresses the optional blog directory schema and final Eastside grammar defect. Production, GSC, performance and individual geographic content accuracy remain outside the source test.
